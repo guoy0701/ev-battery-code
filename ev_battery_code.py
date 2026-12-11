@@ -196,7 +196,7 @@ def decode(code, ref=None, cascade=False):
             if d > ref:
                 add("error", "生产日期 %s 晚于今天/参考日 %s：编码抄错，或年份位读错" % (d, ref))
             elif d < STD_DATE:
-                add("warn", "生产日期 %s 早于 GB/T 34014-2017 实施日 2018-02-01，这类老电池常用企业自定编码，按国标解出的日期不一定可信" % d)
+                add("warn", "生产日期 %s 早于 GB/T 34014-2017 实施日 2018-02-01，GB/T 34014 是推荐性国标，更早的电池不一定按它编码，按国标解出的日期不一定可信" % d)
     if f.get("btype") in AMEND_TYPES:
         if res["date"] and res["date"] < AMEND_DATE:
             add("info", "电池类型 %s 是第1号修改单（2026-08-01 实施）新增的，生产日期在此之前，"
